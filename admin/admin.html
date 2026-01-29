@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Explore Sri Lanka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .admin-section {
+            transition: all 0.3s ease;
+        }
+        
+        .admin-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .admin-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .modal {
+            backdrop-filter: blur(5px);
+        }
+        
+        .sidebar {
+            height: calc(100vh - 64px);
+        }
+        
+        .active-tab {
+            background-color: #1e40af;
+            color: white;
+        }
+        
+        .status-published {
+            background-color: #10b981;
+            color: white;
+        }
+        
+        .status-pending {
+            background-color: #f59e0b;
+            color: white;
+        }
+        
+        .status-rejected {
+            background-color: #ef4444;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Admin Navigation -->
+    <nav class="bg-gray-900 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-shield-alt text-xl"></i>
+                    <h1 class="text-xl font-bold">Admin Dashboard</h1>
+                    <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full">Admin</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="adminName" class="text-yellow-300">Administrator</span>
+                    <a href="../index.html" class="text-yellow-300 hover:text-yellow-400">
+                        <i class="fas fa-globe mr-2"></i>View Site
+                    </a>
+                    <button onclick="logout()" class="text-red-300 hover:text-red-400">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-6">
+        <div class="grid md:grid-cols-5 gap-6">
+            <!-- Admin Sidebar -->
+            <div class="md:col-span-1">
+                <div class="bg-white rounded-xl shadow sidebar overflow-y-auto">
+                    <div class="p-6">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 bg-purple-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-user-shield text-3xl text-purple-600"></i>
+                            </div>
+                            <h3 id="adminDisplayName" class="font-bold">Administrator</h3>
+                            <p class="text-sm text-gray-600">Super Admin</p>
+                        </div>
+                        
+                        <div class="space-y-1">
+                            <button onclick="showSection('dashboard')" id="tab-dashboard" class="w-full text-left p-3 rounded-lg hover:bg-blue-50 flex items-center active-tab">
+                                <i class="fas fa-tachometer-alt mr-3"></i>
+                                Dashboard
+                            </button>
+                            
+                            <button onclick="showSection('posts')" id="tab-posts" class="w-full text-left p-3 rounded-lg hover:bg-blue-50 flex items-center">
+                                <i class="fas fa-newspaper mr-3"></i>
+                                Manage Posts
+                                <span id="pendingPostsBadge" class="ml-auto bg-red-500 text-white text-xs px-2 py-1 rounded-full hidden">0</span>
+                            </button>
+                            
+                            <button onclick="showSection('businesses')" id="tab-businesses" class="w-full text-left p-3 rounded-lg hover:bg-blue-50 flex items-center">
+                                <i class="fas fa-building mr-3"></i>
+                                Businesses
+                                <span id="pendingBusinessesBadge" class="ml-auto bg-red-500 text-white text-xs px-2 py-1 rounded-full hidden">0</span>
+                            </button>
+                            
+                            <button onclick="showSection('users')" id="tab-users" class="w-full text-left p-3 rounded-lg hover:bg-blue-50 flex items-center">
+                                <i class="fas fa-users mr-3"></i>
+                                Users
+                            </button>
+                            
+                            <button onclick="showSection('places')" id="tab-places" class="w-full text-left p-3 rounded-lg hover:bg-blue-50 flex items-center">
+                                <i class="fas fa-map-marker-alt mr-3"></i>
+                                Places to Visit
+                            </button>
+                            
+                            <button onclick="showSection('create')" id="tab-create" class="w-full text-left p-3 rounded-lg hover:bg-blue-50 flex items-center">
+                                <i class="fas fa-plus-circle mr-3"></i>
+                                Create Content
+                            </button>
+                            
+                            <button onclick="showSection('analytics')" id="tab-analytics" class="w-full text-left p-3 rounded-lg hover:bg-blue-50 flex items-center">
+                                <i class="fas fa-chart-bar mr-3"></i>
+                                Analytics
+                            </button>
+                            
+                            <button onclick="showSection('settings')" id="tab-settings" class="w-full text-left p-3 rounded-lg hover:bg-blue-50 flex items-center">
+                                <i class="fas fa-cog mr-3"></i>
+                                Settings
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="md:col-span-4">
+                <!-- Dashboard Section -->
+                <div id="dashboardSection" class="admin-section">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Admin Dashboard</h2>
+                        <p class="text-gray-600">Welcome to the administration panel</p>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="admin-card bg-white rounded-xl shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-600">Total Posts</p>
+                                    <p class="text-3xl font-bold text-blue-600" id="statTotalPosts">0</p>
+                                </div>
+                                <div class="bg-blue-100 p-3 rounded-lg">
+                                    <i class="fas fa-newspaper text-blue-600 text-2xl"></i>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <span class="text-sm text-green-600">
+                                    <i class="fas fa-arrow-up mr-1"></i>12% from last month
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="admin-card bg-white rounded-xl shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-600">Active Businesses</p>
+                                    <p class="text-3xl font-bold text-green-600" id="statActiveBusinesses">0</p>
+                                </div>
+                                <div class="bg-green-100 p-3 rounded-lg">
+                                    <i class="fas fa-building text-green-600 text-2xl"></i>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <span class="text-sm text-green-600">
+                                    <i class="fas fa-arrow-up mr-1"></i>8% from last month
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="admin-card bg-white rounded-xl shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-600">Registered Users</p>
+                                    <p class="text-3xl font-bold text-purple-600" id="statRegisteredUsers">0</p>
+                                </div>
+                                <div class="bg-purple-100 p-3 rounded-lg">
+                                    <i class="fas fa-users text-purple-600 text-2xl"></i>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <span class="text-sm text-green-600">
+                                    <i class="fas fa-arrow-up mr-1"></i>15% from last month
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="admin-card bg-white rounded-xl shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-600">Pending Approvals</p>
+                                    <p class="text-3xl font-bold text-red-600" id="statPendingApprovals">0</p>
+                                </div>
+                                <div class="bg-red-100 p-3 rounded-lg">
+                                    <i class="fas fa-clock text-red-600 text-2xl"></i>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <button onclick="showSection('posts')" class="text-red-600 hover:text-red-800 text-sm">
+                                    Review Now →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="bg-white rounded-xl shadow p-6 mb-6">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Recent Activity</h3>
+                        <div id="recentActivity" class="space-y-4">
+                            <!-- Activity items will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="bg-white rounded-xl shadow p-6">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Quick Actions</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <button onclick="showSection('create')" class="bg-blue-600 text-white p-4 rounded-lg hover:bg-blue-700 flex items-center justify-center">
+                                <i class="fas fa-plus mr-3"></i>
+                                Create New Post
+                            </button>
+                            <button onclick="showSection('places')" class="bg-green-600 text-white p-4 rounded-lg hover:bg-green-700 flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt mr-3"></i>
+                                Add New Place
+                            </button>
+                            <button onclick="approveAllPending()" class="bg-purple-600 text-white p-4 rounded-lg hover:bg-purple-700 flex items-center justify-center">
+                                <i class="fas fa-check-circle mr-3"></i>
+                                Approve All Pending
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manage Posts Section -->
+                <div id="postsSection" class="admin-section hidden">
+                    <div class="mb-6 flex justify-between items-center">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Manage Posts</h2>
+                            <p class="text-gray-600">Approve, edit, or delete user and business posts</p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <select id="postFilter" onchange="filterPosts()" class="p-2 border rounded-lg">
+                                <option value="all">All Posts</option>
+                                <option value="pending">Pending Approval</option>
+                                <option value="published">Published</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                            <button onclick="refreshPosts()" class="bg-blue-100 text-blue-600 p-2 rounded-lg hover:bg-blue-200">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="postsContainer" class="space-y-4">
+                        <!-- Posts will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Businesses Section -->
+                <div id="businessesSection" class="admin-section hidden">
+                    <div class="mb-6 flex justify-between items-center">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Manage Businesses</h2>
+                            <p class="text-gray-600">View and manage registered businesses</p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <input type="text" id="businessSearch" placeholder="Search businesses..." class="p-2 border rounded-lg w-64" onkeyup="searchBusinesses()">
+                            <button onclick="refreshBusinesses()" class="bg-blue-100 text-blue-600 p-2 rounded-lg hover:bg-blue-200">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="businessesContainer" class="space-y-4">
+                        <!-- Businesses will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Users Section -->
+                <div id="usersSection" class="admin-section hidden">
+                    <div class="mb-6 flex justify-between items-center">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Manage Users</h2>
+                            <p class="text-gray-600">View and manage registered users</p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <input type="text" id="userSearch" placeholder="Search users..." class="p-2 border rounded-lg w-64" onkeyup="searchUsers()">
+                            <button onclick="refreshUsers()" class="bg-blue-100 text-blue-600 p-2 rounded-lg hover:bg-blue-200">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="usersContainer" class="space-y-4">
+                        <!-- Users will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Places to Visit Section -->
+                <div id="placesSection" class="admin-section hidden">
+                    <div class="mb-6 flex justify-between items-center">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Places to Visit</h2>
+                            <p class="text-gray-600">Manage featured places and attractions</p>
+                        </div>
+                        <button onclick="openAddPlaceModal()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
+                            <i class="fas fa-plus mr-2"></i>Add New Place
+                        </button>
+                    </div>
+
+                    <div id="placesContainer" class="space-y-4">
+                        <!-- Places will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Create Content Section -->
+                <div id="createSection" class="admin-section hidden">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Create Content</h2>
+                        <p class="text-gray-600">Create posts, places, and featured content</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow p-6">
+                        <div class="mb-6">
+                            <h3 class="text-lg font-bold mb-4">Select Content Type</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <button onclick="showCreateForm('post')" class="p-4 border-2 border-blue-200 rounded-lg hover:border-blue-500 text-center">
+                                    <i class="fas fa-newspaper text-3xl text-blue-600 mb-2"></i>
+                                    <h4 class="font-bold">Create Post</h4>
+                                    <p class="text-sm text-gray-600">Post about places, events, or offers</p>
+                                </button>
+                                <button onclick="showCreateForm('place')" class="p-4 border-2 border-green-200 rounded-lg hover:border-green-500 text-center">
+                                    <i class="fas fa-map-marker-alt text-3xl text-green-600 mb-2"></i>
+                                    <h4 class="font-bold">Add Place</h4>
+                                    <p class="text-sm text-gray-600">Add new attraction or destination</p>
+                                </button>
+                                <button onclick="showCreateForm('featured')" class="p-4 border-2 border-purple-200 rounded-lg hover:border-purple-500 text-center">
+                                    <i class="fas fa-star text-3xl text-purple-600 mb-2"></i>
+                                    <h4 class="font-bold">Featured Content</h4>
+                                    <p class="text-sm text-gray-600">Create featured section content</p>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Create Post Form -->
+                        <div id="createPostForm" class="hidden">
+                            <h3 class="text-xl font-bold mb-4">Create New Post</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Title</label>
+                                    <input type="text" id="adminPostTitle" class="w-full p-3 border rounded-lg" placeholder="Enter post title">
+                                </div>
+                                
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-gray-700 mb-2">Category</label>
+                                        <select id="adminPostCategory" class="w-full p-3 border rounded-lg">
+                                            <option value="hightea">High Tea</option>
+                                            <option value="buffet">Lunch/Dinner Buffet</option>
+                                            <option value="dayout">Dayout Packages</option>
+                                            <option value="offer">Special Offer</option>
+                                            <option value="entertainment">Live Entertainment</option>
+                                            <option value="parties">Parties</option>
+                                            <option value="places">Places to Visit</option>
+                                            <option value="activities">Activities to Do</option>
+                                            <option value="byob">BYOB</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-gray-700 mb-2">City</label>
+                                        <select id="adminPostCity" class="w-full p-3 border rounded-lg">
+                                            <option value="colombo">Colombo</option>
+                                            <option value="kandy">Kandy</option>
+                                            <option value="galle">Galle</option>
+                                            <option value="hambantota">Hambantota</option>
+                                            <option value="all">All Cities</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Description</label>
+                                    <textarea id="adminPostDescription" rows="4" class="w-full p-3 border rounded-lg" placeholder="Enter post description"></textarea>
+                                </div>
+                                
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-gray-700 mb-2">Featured Business (Optional)</label>
+                                        <input type="text" id="adminPostBusiness" class="w-full p-3 border rounded-lg" placeholder="Mention a business">
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-gray-700 mb-2">Image URL</label>
+                                        <input type="text" id="adminPostImage" class="w-full p-3 border rounded-lg" placeholder="https://example.com/image.jpg">
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-end space-x-4">
+                                    <button onclick="hideCreateForm()" class="bg-gray-200 text-gray-800 px-6 py-3 rounded-lg hover:bg-gray-300">
+                                        Cancel
+                                    </button>
+                                    <button onclick="createAdminPost()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700">
+                                        <i class="fas fa-paper-plane mr-2"></i>Publish Post
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Create Place Form -->
+                        <div id="createPlaceForm" class="hidden">
+                            <h3 class="text-xl font-bold mb-4">Add New Place</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Place Name</label>
+                                    <input type="text" id="adminPlaceName" class="w-full p-3 border rounded-lg" placeholder="Enter place name">
+                                </div>
+                                
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-gray-700 mb-2">City</label>
+                                        <select id="adminPlaceCity" class="w-full p-3 border rounded-lg">
+                                            <option value="colombo">Colombo</option>
+                                            <option value="kandy">Kandy</option>
+                                            <option value="galle">Galle</option>
+                                            <option value="hambantota">Hambantota</option>
+                                            <option value="jaffna">Jaffna</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-gray-700 mb-2">Category</label>
+                                        <select id="adminPlaceCategory" class="w-full p-3 border rounded-lg">
+                                            <option value="historical">Historical</option>
+                                            <option value="beach">Beach</option>
+                                            <option value="nature">Nature</option>
+                                            <option value="religious">Religious</option>
+                                            <option value="adventure">Adventure</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Description</label>
+                                    <textarea id="adminPlaceDescription" rows="4" class="w-full p-3 border rounded-lg" placeholder="Describe this place"></textarea>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Best Time to Visit</label>
+                                    <input type="text" id="adminPlaceBestTime" class="w-full p-3 border rounded-lg" placeholder="e.g., November to April">
+                                </div>
+                                
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-gray-700 mb-2">Entry Fee (Optional)</label>
+                                        <input type="text" id="adminPlaceFee" class="w-full p-3 border rounded-lg" placeholder="e.g., LKR 500">
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-gray-700 mb-2">Image URL</label>
+                                        <input type="text" id="adminPlaceImage" class="w-full p-3 border rounded-lg" placeholder="https://example.com/image.jpg">
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-end space-x-4">
+                                    <button onclick="hideCreateForm()" class="bg-gray-200 text-gray-800 px-6 py-3 rounded-lg hover:bg-gray-300">
+                                        Cancel
+                                    </button>
+                                    <button onclick="createAdminPlace()" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+                                        <i class="fas fa-plus mr-2"></i>Add Place
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Section -->
+                <div id="analyticsSection" class="admin-section hidden">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Analytics</h2>
+                        <p class="text-gray-600">View platform statistics and insights</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-xl shadow p-6">
+                            <h3 class="text-lg font-bold mb-4">Top Categories</h3>
+                            <div id="categoryAnalytics" class="space-y-3">
+                                <!-- Category analytics will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow p-6">
+                            <h3 class="text-lg font-bold mb-4">Top Cities</h3>
+                            <div id="cityAnalytics" class="space-y-3">
+                                <!-- City analytics will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow p-6 lg:col-span-2">
+                            <h3 class="text-lg font-bold mb-4">Recent Signups</h3>
+                            <div id="recentSignups" class="space-y-3">
+                                <!-- Recent signups will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div id="settingsSection" class="admin-section hidden">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Settings</h2>
+                        <p class="text-gray-600">Manage platform settings and configurations</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow p-6">
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="text-lg font-bold mb-4">Platform Settings</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="font-medium">Require Post Approval</p>
+                                            <p class="text-sm text-gray-600">All new posts require admin approval</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" id="requireApproval" class="sr-only peer" checked>
+                                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="font-medium">Email Notifications</p>
+                                            <p class="text-sm text-gray-600">Send email for new registrations</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" id="emailNotifications" class="sr-only peer" checked>
+                                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="font-medium">Auto-approve Businesses</p>
+                                            <p class="text-sm text-gray-600">Automatically approve new businesses</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" id="autoApproveBusinesses" class="sr-only peer">
+                                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-lg font-bold mb-4">Admin Account</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-gray-700 mb-2">Admin Name</label>
+                                        <input type="text" id="adminAccountName" class="w-full p-3 border rounded-lg" value="Administrator">
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-gray-700 mb-2">Admin Email</label>
+                                        <input type="email" id="adminAccountEmail" class="w-full p-3 border rounded-lg" value="admin@exploresrilanka.com">
+                                    </div>
+                                    
+                                    <button onclick="saveAdminSettings()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700">
+                                        Save Settings
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Place Modal -->
+    <div id="addPlaceModal" class="modal hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Add New Place</h3>
+                <button onclick="closeAddPlaceModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4" id="modalPlaceForm">
+                <!-- Form content same as createPlaceForm -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800" id="editModalTitle">Edit</h3>
+                <button onclick="closeEditModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <div id="editModalContent">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>

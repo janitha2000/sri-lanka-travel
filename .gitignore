@@ -1,0 +1,10 @@
+# secrets
+.env
+chat/.env
+
+# python
+__pycache__/
+*.pyc
+
+# node
+node_modules/

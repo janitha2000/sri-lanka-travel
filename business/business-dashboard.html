@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Dashboard - Explore Sri Lanka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100">
+    <nav class="bg-blue-900 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-briefcase text-xl"></i>
+                    <h1 class="text-xl font-bold">Business Dashboard</h1>
+                </div>
+                <a href="../index.html" class="text-yellow-300 hover:text-yellow-400">
+                    <i class="fas fa-home mr-2"></i>Back to Home
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+        <div class="grid md:grid-cols-4 gap-6">
+            <!-- Sidebar -->
+            <div class="md:col-span-1">
+                <div class="bg-white rounded-xl shadow p-6">
+                    <div class="text-center mb-6">
+                        <div class="w-24 h-24 bg-blue-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-hotel text-4xl text-blue-600"></i>
+                        </div>
+                        <h3 class="font-bold text-lg" id="businessName">Business Name</h3>
+                        <p class="text-gray-600 text-sm" id="businessType">Hotel</p>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <button onclick="showSection('profile')" class="w-full text-left p-3 rounded-lg hover:bg-blue-50 flex items-center">
+                            <i class="fas fa-user-circle mr-3 text-blue-600"></i>
+                            Business Profile
+                        </button>
+                        <button onclick="showSection('create-post')" class="w-full text-left p-3 rounded-lg hover:bg-blue-50 flex items-center">
+                            <i class="fas fa-plus-circle mr-3 text-green-600"></i>
+                            Create Post
+                        </button>
+                        <button onclick="showSection('my-posts')" class="w-full text-left p-3 rounded-lg hover:bg-blue-50 flex items-center">
+                            <i class="fas fa-list mr-3 text-purple-600"></i>
+                            My Posts
+                        </button>
+                        <button onclick="showSection('analytics')" class="w-full text-left p-3 rounded-lg hover:bg-blue-50 flex items-center">
+                            <i class="fas fa-chart-bar mr-3 text-yellow-600"></i>
+                            Analytics
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="md:col-span-3">
+                <!-- Profile Section -->
+                <div id="profileSection" class="section bg-white rounded-xl shadow p-6">
+                    <h2 class="text-2xl font-bold mb-6 text-blue-900">Business Profile</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 mb-2">Business Name</label>
+                            <input type="text" id="profileName" class="w-full p-3 border rounded-lg" placeholder="Enter business name">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2">Business Type</label>
+                            <select id="profileType" class="w-full p-3 border rounded-lg">
+                                <option value="hotel">Hotel</option>
+                                <option value="cafe">Café</option>
+                                <option value="event">Event Organizer</option>
+                                <option value="tour">Tour Guide</option>
+                                <option value="restaurant">Restaurant</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="md:col-span-2">
+                            <label class="block text-gray-700 mb-2">Address</label>
+                            <input type="text" id="profileAddress" class="w-full p-3 border rounded-lg" placeholder="Enter business address">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2">City</label>
+                            <select id="profileCity" class="w-full p-3 border rounded-lg">
+                                <option value="colombo">Colombo</option>
+                                <option value="hambantota">Hambantota</option>
+                                <option value="kandy">Kandy</option>
+                                <option value="galle">Galle</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2">Contact Number</label>
+                            <input type="tel" id="profilePhone" class="w-full p-3 border rounded-lg" placeholder="Enter contact number">
+                        </div>
+                        
+                        <div class="md:col-span-2">
+                            <label class="block text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="profileEmail" class="w-full p-3 border rounded-lg" placeholder="Enter business email">
+                        </div>
+                        
+                        <div class="md:col-span-2">
+                            <label class="block text-gray-700 mb-2">Description</label>
+                            <textarea id="profileDescription" rows="4" class="w-full p-3 border rounded-lg" placeholder="Describe your business"></textarea>
+                        </div>
+                        
+                        <div class="md:col-span-2">
+                            <label class="block text-gray-700 mb-2">Services Offered</label>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="service-tag bg-blue-100 text-blue-800 px-3 py-1 rounded-full">High Tea</span>
+                                <span class="service-tag bg-green-100 text-green-800 px-3 py-1 rounded-full">Buffet</span>
+                                <span class="service-tag bg-purple-100 text-purple-800 px-3 py-1 rounded-full">Events</span>
+                                <input type="text" id="newService" class="flex-1 p-2 border rounded-lg" placeholder="Add service">
+                                <button onclick="addService()" class="bg-blue-600 text-white px-4 py-2 rounded-lg">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <button onclick="saveProfile()" class="bg-blue-900 text-white px-6 py-3 rounded-lg hover:bg-blue-800 font-semibold">
+                            Save Profile
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Create Post Section (hidden by default) -->
+                <div id="createPostSection" class="section bg-white rounded-xl shadow p-6 hidden">
+                    <h2 class="text-2xl font-bold mb-6 text-blue-900">Create New Post</h2>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-gray-700 mb-2">Post Title</label>
+                            <input type="text" id="postTitle" class="w-full p-3 border rounded-lg" placeholder="Enter post title">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2">Category</label>
+                            <select id="postCategory" class="w-full p-3 border rounded-lg">
+                                <option value="hightea">High Tea</option>
+                                <option value="buffet">Lunch/Dinner Buffet</option>
+                                <option value="dayout">Dayout Packages</option>
+                                <option value="offer">Special Offer</option>
+                                <option value="entertainment">Live Entertainment</option>
+                                <option value="parties">Parties</option>
+                                <option value="places">Places to Visit</option>
+                                <option value="activities">Activities to Do</option>
+                                <option value="byob">BYOB</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2">Description</label>
+                            <textarea id="postDescription" rows="4" class="w-full p-3 border rounded-lg" placeholder="Describe your offer"></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2">Price (Optional)</label>
+                            <input type="text" id="postPrice" class="w-full p-3 border rounded-lg" placeholder="e.g., LKR 2,500 per person">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2">Date</label>
+                            <input type="date" id="postDate" class="w-full p-3 border rounded-lg">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2">Keywords/Tags</label>
+                            <input type="text" id="postKeywords" class="w-full p-3 border rounded-lg" placeholder="e.g., beachfront, family-friendly, romantic">
+                            <p class="text-sm text-gray-500 mt-1">Separate keywords with commas</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2">Upload Images</label>
+                            <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                                <p class="text-gray-600">Drag & drop images or click to browse</p>
+                                <input type="file" id="postImages" class="hidden" multiple accept="image/*">
+                                <button onclick="document.getElementById('postImages').click()" class="mt-4 bg-blue-100 text-blue-700 px-4 py-2 rounded-lg">
+                                    Select Images
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between">
+                            <button onclick="saveDraft()" class="bg-gray-200 text-gray-800 px-6 py-3 rounded-lg hover:bg-gray-300 font-semibold">
+                                Save as Draft
+                            </button>
+                            <button onclick="publishPost()" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 font-semibold">
+                                Publish Post
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Posts Section (hidden by default) -->
+                <div id="myPostsSection" class="section bg-white rounded-xl shadow p-6 hidden">
+                    <h2 class="text-2xl font-bold mb-6 text-blue-900">My Posts</h2>
+                    <div id="postsContainer">
+                        <!-- Posts will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Analytics Section (hidden by default) -->
+                <div id="analyticsSection" class="section bg-white rounded-xl shadow p-6 hidden">
+                    <h2 class="text-2xl font-bold mb-6 text-blue-900">Analytics</h2>
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-blue-50 p-6 rounded-xl">
+                            <h3 class="font-bold text-lg mb-2">Total Views</h3>
+                            <p class="text-3xl font-bold text-blue-700">1,247</p>
+                        </div>
+                        <div class="bg-green-50 p-6 rounded-xl">
+                            <h3 class="font-bold text-lg mb-2">Engagements</h3>
+                            <p class="text-3xl font-bold text-green-700">324</p>
+                        </div>
+                        <div class="bg-purple-50 p-6 rounded-xl">
+                            <h3 class="font-bold text-lg mb-2">Active Posts</h3>
+                            <p class="text-3xl font-bold text-purple-700">8</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-4">Recent Activity</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center p-4 border rounded-lg">
+                                <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-eye text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold">"Weekend Buffet Special" viewed 45 times</p>
+                                    <p class="text-sm text-gray-600">Today, 2:30 PM</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center p-4 border rounded-lg">
+                                <div class="bg-green-100 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-heart text-green-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold">12 likes on "Sunset High Tea" post</p>
+                                    <p class="text-sm text-gray-600">Yesterday, 5:15 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="business-script.js"></script>
+</body>
+</html>

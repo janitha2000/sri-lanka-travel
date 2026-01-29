@@ -1,0 +1,41 @@
+/* Additional custom styles */
+.modal {
+    transition: opacity 0.3s ease;
+}
+
+.category-card, .city-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+}
+
+.city-card:hover {
+    transform: scale(1.03);
+}
+
+/* Experience card styling */
+.experience-card {
+    transition: transform 0.3s ease;
+}
+
+.experience-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Rating stars */
+.star-rating {
+    color: #fbbf24;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-search {
+        padding: 1rem;
+    }
+    
+    .category-card {
+        padding: 1rem;
+    }
+}

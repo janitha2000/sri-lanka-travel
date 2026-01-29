@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Sri Lanka - Travel & Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-blue-900 text-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-map-marked-alt text-2xl"></i>
+                    <h1 class="text-2xl font-bold">Explore Sri Lanka</h1>
+                </div>
+                
+                <div class="hidden md:flex space-x-6">
+                    <a href="#home" class="hover:text-yellow-300">Home</a>
+                    <a href="#categories" class="hover:text-yellow-300">Categories</a>
+                    <a href="#cities" class="hover:text-yellow-300">Cities</a>
+                    <a href="#business" class="hover:text-yellow-300">For Business</a>
+                    <a href="user/profile.html" class="hover:text-yellow-300">Profile</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button onclick="openLoginModal()" class="bg-yellow-500 text-blue-900 px-4 py-2 rounded-lg font-semibold hover:bg-yellow-600">
+                        Sign In
+                    </button>
+                    <button onclick="openSignupModal()" class="bg-white text-blue-900 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100">
+                        Sign Up
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Search -->
+    <section id="home" class="bg-gradient-to-r from-blue-800 to-blue-600 text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Discover Amazing Experiences in Sri Lanka</h2>
+                <p class="text-xl mb-8">Find hotels, restaurants, activities, and events for your perfect vacation</p>
+                
+                <!-- Search Form -->
+                <div class="bg-white rounded-xl p-4 shadow-2xl">
+                    <div class="grid md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-blue-900 text-sm font-bold mb-2">Destination</label>
+                            <select id="citySelect" class="w-full p-3 border rounded-lg text-blue-900">
+                                <option value="">Select City</option>
+                                <option value="colombo">Colombo</option>
+                                <option value="kandy">Kandy</option>
+                                <option value="galle">Galle</option>
+                                <option value="hambantota">Hambantota</option>
+                                <option value="jaffna">Jaffna</option>
+                                <option value="anuradhapura">Anuradhapura</option>
+                                <option value="ella">Ella</option>
+                                <option value="mirissa">Mirissa</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-blue-900 text-sm font-bold mb-2">Date</label>
+                            <input type="date" id="dateSelect" class="w-full p-3 border rounded-lg text-blue-900">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-blue-900 text-sm font-bold mb-2">Category</label>
+                            <select id="categorySelect" class="w-full p-3 border rounded-lg text-blue-900">
+                                <option value="all">All Categories</option>
+                                <option value="hightea">High Tea</option>
+                                <option value="buffet">Lunch/Dinner Buffet</option>
+                                <option value="dayout">Dayout Packages</option>
+                                <option value="offer">Special Offer</option>
+                                <option value="entertainment">Live Entertainment</option>
+                                <option value="parties">Parties</option>
+                                <option value="places">Places to Visit</option>
+                                <option value="activities">Activities to Do</option>
+                                <option value="byob">BYOB</option>
+                            </select>
+                        </div>
+                        
+                        <div class="flex items-end">
+                            <button onclick="searchExperiences()" class="w-full bg-blue-700 text-white p-3 rounded-lg hover:bg-blue-800 font-bold">
+                                <i class="fas fa-search mr-2"></i> Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8 text-blue-900">Explore Categories</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <!-- Category Cards -->
+                <div onclick="filterByCategory('hightea')" class="category-card bg-gradient-to-br from-pink-50 to-pink-100 p-6 rounded-xl text-center cursor-pointer hover:shadow-xl transition-shadow">
+                    <i class="fas fa-mug-hot text-4xl text-pink-600 mb-4"></i>
+                    <h3 class="font-bold text-lg">High Tea</h3>
+                    <p class="text-sm text-gray-600 mt-2">Traditional Sri Lankan tea experiences</p>
+                </div>
+                
+                <div onclick="filterByCategory('buffet')" class="category-card bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl text-center cursor-pointer hover:shadow-xl transition-shadow">
+                    <i class="fas fa-utensils text-4xl text-green-600 mb-4"></i>
+                    <h3 class="font-bold text-lg">Lunch/Dinner Buffet</h3>
+                    <p class="text-sm text-gray-600 mt-2">All-you-can-eat dining experiences</p>
+                </div>
+                
+                <div onclick="filterByCategory('dayout')" class="category-card bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl text-center cursor-pointer hover:shadow-xl transition-shadow">
+                    <i class="fas fa-sun text-4xl text-blue-600 mb-4"></i>
+                    <h3 class="font-bold text-lg">Dayout Packages</h3>
+                    <p class="text-sm text-gray-600 mt-2">Complete day excursion packages</p>
+                </div>
+                
+                <div onclick="filterByCategory('offer')" class="category-card bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-xl text-center cursor-pointer hover:shadow-xl transition-shadow">
+                    <i class="fas fa-tag text-4xl text-yellow-600 mb-4"></i>
+                    <h3 class="font-bold text-lg">Special Offer</h3>
+                    <p class="text-sm text-gray-600 mt-2">Discounted deals & promotions</p>
+                </div>
+                
+                <div onclick="filterByCategory('entertainment')" class="category-card bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-xl text-center cursor-pointer hover:shadow-xl transition-shadow">
+                    <i class="fas fa-music text-4xl text-purple-600 mb-4"></i>
+                    <h3 class="font-bold text-lg">Live Entertainment</h3>
+                    <p class="text-sm text-gray-600 mt-2">Music, dance & cultural shows</p>
+                </div>
+                
+                <div onclick="filterByCategory('parties')" class="category-card bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-xl text-center cursor-pointer hover:shadow-xl transition-shadow">
+                    <i class="fas fa-glass-cheers text-4xl text-red-600 mb-4"></i>
+                    <h3 class="font-bold text-lg">Parties</h3>
+                    <p class="text-sm text-gray-600 mt-2">Nightlife & social events</p>
+                </div>
+                
+                <div onclick="filterByCategory('places')" class="category-card bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-xl text-center cursor-pointer hover:shadow-xl transition-shadow">
+                    <i class="fas fa-landmark text-4xl text-indigo-600 mb-4"></i>
+                    <h3 class="font-bold text-lg">Places to Visit</h3>
+                    <p class="text-sm text-gray-600 mt-2">Attractions & sightseeing spots</p>
+                </div>
+                
+                <div onclick="filterByCategory('activities')" class="category-card bg-gradient-to-br from-teal-50 to-teal-100 p-6 rounded-xl text-center cursor-pointer hover:shadow-xl transition-shadow">
+                    <i class="fas fa-hiking text-4xl text-teal-600 mb-4"></i>
+                    <h3 class="font-bold text-lg">Activities to Do</h3>
+                    <p class="text-sm text-gray-600 mt-2">Adventure & recreational activities</p>
+                </div>
+                
+                <div onclick="filterByCategory('byob')" class="category-card bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-xl text-center cursor-pointer hover:shadow-xl transition-shadow">
+                    <i class="fas fa-wine-bottle text-4xl text-orange-600 mb-4"></i>
+                    <h3 class="font-bold text-lg">BYOB</h3>
+                    <p class="text-sm text-gray-600 mt-2">Bring Your Own Bottle venues</p>
+                </div>
+                
+                <div onclick="showAllCategories()" class="category-card bg-gradient-to-br from-gray-100 to-gray-200 p-6 rounded-xl text-center cursor-pointer hover:shadow-xl transition-shadow">
+                    <i class="fas fa-th-large text-4xl text-gray-600 mb-4"></i>
+                    <h3 class="font-bold text-lg">All Categories</h3>
+                    <p class="text-sm text-gray-600 mt-2">View everything available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Cities Section -->
+    <section id="cities" class="py-12 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8 text-blue-900">Explore Cities</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- City Cards -->
+                <div class="city-card relative rounded-xl overflow-hidden shadow-lg cursor-pointer" onclick="filterByCity('colombo')">
+                    <img src="https://images.unsplash.com/photo-1591370874773-670d5a6b9c8c?auto=format&fit=crop&w=800" alt="Colombo" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 text-white">
+                        <h3 class="text-2xl font-bold">Colombo</h3>
+                        <p class="text-lg">Capital City</p>
+                    </div>
+                </div>
+                
+                <div class="city-card relative rounded-xl overflow-hidden shadow-lg cursor-pointer" onclick="filterByCity('hambantota')">
+                    <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800" alt="Hambantota" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 text-white">
+                        <h3 class="text-2xl font-bold">Hambantota</h3>
+                        <p class="text-lg">Southern Coast</p>
+                    </div>
+                </div>
+                
+                <div class="city-card relative rounded-xl overflow-hidden shadow-lg cursor-pointer" onclick="filterByCity('kandy')">
+                    <img src="https://images.unsplash.com/photo-1523480717984-24cba35ae1eb?auto=format&fit=crop&w=800" alt="Kandy" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 text-white">
+                        <h3 class="text-2xl font-bold">Kandy</h3>
+                        <p class="text-lg">Cultural Capital</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="py-12">
+        <div class="container mx-auto px-4">
+            <h2 id="resultsTitle" class="text-3xl font-bold mb-8 text-blue-900">Featured Experiences</h2>
+            
+            <div id="resultsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Results will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- For Business Section -->
+    <section id="business" class="py-12 bg-blue-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-6">For Business Owners</h2>
+                <p class="text-xl mb-8">Reach thousands of travelers visiting Sri Lanka every day</p>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-8">
+                    <div class="bg-blue-800 p-6 rounded-xl">
+                        <i class="fas fa-user-tie text-5xl mb-4 text-yellow-300"></i>
+                        <h3 class="text-xl font-bold mb-2">Create Profile</h3>
+                        <p>Showcase your business with photos, contact details, and services</p>
+                    </div>
+                    
+                    <div class="bg-blue-800 p-6 rounded-xl">
+                        <i class="fas fa-bullhorn text-5xl mb-4 text-yellow-300"></i>
+                        <h3 class="text-xl font-bold mb-2">Post Offers</h3>
+                        <p>Promote your special offers, events, and packages to travelers</p>
+                    </div>
+                    
+                    <div class="bg-blue-800 p-6 rounded-xl">
+                        <i class="fas fa-chart-line text-5xl mb-4 text-yellow-300"></i>
+                        <h3 class="text-xl font-bold mb-2">Get Customers</h3>
+                        <p>Connect with local and international travelers looking for experiences</p>
+                    </div>
+                </div>
+                
+                <a href="business/business-dashboard.html" class="bg-yellow-500 text-blue-900 px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-600 inline-block">
+                    Get Started for Business
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-map-marked-alt text-2xl"></i>
+                        <h2 class="text-2xl font-bold">Explore Sri Lanka</h2>
+                    </div>
+                    <p class="mt-2 text-gray-400">Your guide to amazing experiences in Sri Lanka</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-yellow-300">About Us</a>
+                    <a href="#" class="hover:text-yellow-300">Contact</a>
+                    <a href="#" class="hover:text-yellow-300">Privacy Policy</a>
+                    <a href="#" class="hover:text-yellow-300">Terms of Service</a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Explore Sri Lanka. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-blue-900">Sign In</h3>
+                <button onclick="closeLoginModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4">
+                <button onclick="loginWithGoogle()" class="w-full bg-red-500 text-white p-3 rounded-lg hover:bg-red-600 font-semibold flex items-center justify-center">
+                    <i class="fab fa-google mr-3"></i> Sign in with Google
+                </button>
+                
+                <button onclick="loginWithPhone()" class="w-full bg-blue-500 text-white p-3 rounded-lg hover:bg-blue-600 font-semibold flex items-center justify-center">
+                    <i class="fas fa-phone mr-3"></i> Sign in with Phone
+                </button>
+                
+                <div class="text-center text-gray-500">or</div>
+                
+                <div>
+                    <label class="block text-gray-700 mb-2">Email</label>
+                    <input type="email" id="loginEmail" class="w-full p-3 border rounded-lg" placeholder="Enter your email">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-700 mb-2">Password</label>
+                    <input type="password" id="loginPassword" class="w-full p-3 border rounded-lg" placeholder="Enter your password">
+                </div>
+                
+                <button onclick="performLogin()" class="w-full bg-blue-900 text-white p-3 rounded-lg hover:bg-blue-800 font-semibold">
+                    Sign In
+                </button>
+                
+                <p class="text-center text-gray-600">
+                    Don't have an account? 
+                    <button onclick="switchToSignup()" class="text-blue-600 hover:underline">Sign up here</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-blue-900">Create Account</h3>
+                <button onclick="closeSignupModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 mb-2">Full Name</label>
+                    <input type="text" id="signupName" class="w-full p-3 border rounded-lg" placeholder="Enter your full name">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-700 mb-2">Email</label>
+                    <input type="email" id="signupEmail" class="w-full p-3 border rounded-lg" placeholder="Enter your email">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-700 mb-2">Password</label>
+                    <input type="password" id="signupPassword" class="w-full p-3 border rounded-lg" placeholder="Create a password">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-700 mb-2">Account Type</label>
+                    <select id="signupType" class="w-full p-3 border rounded-lg">
+                        <option value="traveler">Traveler / User</option>
+                        <option value="business">Business Owner</option>
+                    </select>
+                </div>
+                
+                <button onclick="performSignup()" class="w-full bg-blue-900 text-white p-3 rounded-lg hover:bg-blue-800 font-semibold">
+                    Create Account
+                </button>
+                
+                <p class="text-center text-gray-600">
+                    Already have an account? 
+                    <button onclick="switchToLogin()" class="text-blue-600 hover:underline">Sign in here</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
